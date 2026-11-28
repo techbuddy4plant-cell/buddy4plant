@@ -34,6 +34,7 @@ import { StickyBuyBar } from './StickyBuyBar';
 import { setSeo, productLd, breadcrumbLd } from '../../utils/seo';
 import { productSeo } from '../../data/seoCopy';
 import { recordProductView } from '../../services/notifyService';
+import { isPlantCategory } from '../../utils/gst';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -322,7 +323,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-[#7A7A7A] mt-0.5">(Incl. of all taxes)</p>
+              <p className="text-[11px] text-[#7A7A7A] mt-0.5">{isPlantCategory(product.category) ? '(No GST on plants)' : '(+ GST at checkout)'}</p>
 
               {/* Ugaoo-style SIZE Selector */}
               <div className="mt-5 pt-4 border-t border-[#EAE7DF]">
