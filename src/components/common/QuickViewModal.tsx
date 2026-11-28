@@ -4,6 +4,7 @@ import { Product } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { PlantImage } from '../../utils/imageFallback';
+import { isPlantCategory } from '../../utils/gst';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -146,7 +147,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               {currentComparePrice && currentComparePrice > currentUnitPrice && (
                 <span className="text-base text-[#9A9A9A] line-through">₹{currentComparePrice.toLocaleString('en-IN')}</span>
               )}
-              <span className="text-[11px] text-[#7A7A7A]">Incl. of all taxes</span>
+              <span className="text-[11px] text-[#7A7A7A]">{isPlantCategory(product.category) ? 'No GST on plants' : '+ GST at checkout'}</span>
             </div>
 
             {isPlantCare ? (
