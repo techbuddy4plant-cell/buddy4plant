@@ -228,7 +228,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ navigate }) => {
               </div>
               {tax > 0 && (
                 <div className="flex justify-between">
-                  <dt>GST</dt>
+                  <dt>GST <span className="text-xs opacity-70">(pots &amp; accessories)</span></dt>
                   <dd>₹{tax.toLocaleString('en-IN')}</dd>
                 </div>
               )}
