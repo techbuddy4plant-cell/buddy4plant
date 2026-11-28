@@ -804,7 +804,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
                 </div>
 
                 <div className="flex justify-between">
-                  <span>Estimated GST ({settings.taxRatePercentage || 5}%)</span>
+                  <span>GST ({settings.taxRatePercentage || 5}%, not charged on plants)</span>
                   <span>₹{tax}</span>
                 </div>
 
