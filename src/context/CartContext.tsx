@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem, Coupon } from '../types';
 import { useStoreSettings } from './StoreSettingsContext';
 import { validateCoupon } from '../services/couponService';
+import { isPlantCategory } from '../utils/gst';
 
 interface CartContextType {
   items: CartItem[];
@@ -184,7 +185,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const taxableAmount = Math.max(0, subtotal - discount);
   const taxRate = settings.taxRatePercentage || 0;
-  const tax = Math.round((taxableAmount * taxRate) / 100);
+  // No GST on live plants: tax only the non-plant items, after their share of the discount.
+  const nonPlantSubtotal = items.reduce(
+    (acc, curr) => (isPlantCategory(curr.product.category) ? acc : acc + (curr.unitPrice ?? curr.product.price) * curr.quantity),
+    0
+  );
+  const nonPlantTaxable = subtotal > 0 ? nonPlantSubtotal * (taxableAmount / subtotal) : 0;
+  const tax = Math.round((nonPlantTaxable * taxRate) / 100);
   const total = Math.max(0, taxableAmount + shippingCharge + tax);
 
   const applyCouponCode = async (code: string): Promise<{ success: boolean; message: string }> => {
